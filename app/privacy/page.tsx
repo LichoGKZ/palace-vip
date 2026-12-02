@@ -371,10 +371,10 @@ export default function PalaceVIPLanding() {
           <div className="grid lg:grid-cols-2 gap-10 sm:gap-16 items-center">
             <div>
               <h1 className="text-3xl leading-tight md:text-6xl font-black tracking-tight">
-                El servidor de
+                El
                 <span className="bg-gradient-to-r from-fuchsia-400 via-pink-400 to-violet-400 bg-clip-text text-transparent">
                   {' '}
-                  Discord{' '}
+                  Servidor{' '}
                 </span>
                 con mas{' '}
                 <TextImage
@@ -719,7 +719,7 @@ export default function PalaceVIPLanding() {
               <div className="relative z-10 p-5 sm:p-8 md:p-10">
                 <div className="text-center">
                   <h2 className="mt-3 sm:mt-6 text-3xl sm:text-4xl md:text-5xl font-black leading-[0.95]">
-                    Acceder al Discord
+                    Acceder al contenido
                   </h2>
                 </div>
 
@@ -976,7 +976,7 @@ export default function PalaceVIPLanding() {
                     
                           {/* TITULO */}
                           <h5 className="mt-5 min-h-[28px] flex items-center justify-center font-black text-lg">
-                            Entrá al Discord
+                            Accede al contenido
                           </h5>
                     
                           {/* DESCRIPCION */}
