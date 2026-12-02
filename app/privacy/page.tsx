@@ -751,9 +751,7 @@ export default function PalaceVIPLanding() {
 
               <div className="relative z-10 p-5 sm:p-8 md:p-10">
                 <div className="text-center">
-                  <h2 className="mt-3 sm:mt-6 text-3xl sm:text-4xl md:text-5xl font-black leading-[0.95]">
-                    Acceder al contenido
-                  </h2>
+
                 </div>
 
                 {!approved ? (
@@ -784,36 +782,6 @@ export default function PalaceVIPLanding() {
                           </div>
                         </div>
                       </div>
-
-                      {promotionActive ? (
-                        <>
-
-                          <div className="mt-5 rounded-2xl border border-white/10 bg-black/35 p-4 sm:p-5">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <div>
-                                <div className="text-sm font-bold text-white">Hasta el 4 de diciembre de 2026 · 21:59 (Argentina)</div>
-                              </div>
-                            </div>
-                            <div className="mt-4 grid grid-cols-4 gap-2">
-                              {[
-                                { value: twoDigits(countdownDays), label: 'Días' },
-                                { value: twoDigits(countdownHours), label: 'Horas' },
-                                { value: twoDigits(countdownMinutes), label: 'Minutos' },
-                                { value: twoDigits(countdownSeconds), label: 'Segundos' },
-                              ].map((unit) => (
-                                <div key={unit.label} className="rounded-xl border border-fuchsia-300/15 bg-white/[0.04] px-2 py-3 text-center">
-                                  <div className="text-2xl sm:text-3xl font-black tabular-nums text-white">{unit.value}</div>
-                                  <div className="mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-zinc-500">{unit.label}</div>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                        </>
-                      ) : (
-                        <p className="mt-4 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-zinc-400">
-                          La promoción terminó. Se muestra el precio de lista vigente.
-                        </p>
-                      )}
 
 
                       {/* ALIAS */}
