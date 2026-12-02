@@ -629,7 +629,7 @@ export default function PalaceVIPLanding() {
                   <div className="flex flex-wrap items-end justify-between gap-2">
                     <div>
                       <h2 className="text-2xl font-black leading-tight sm:text-3xl">
-                        ¿Cuánto costaría acceder por separado?
+                        ¿Te imaginas pagar uno por uno 💀?
                       </h2>
                     </div>
                   </div>
@@ -639,18 +639,13 @@ export default function PalaceVIPLanding() {
                         className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
-                          </div>
+
                           <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Flor Vigna</div>
+                            <div className="truncate text-sm font-bold text-white">¡Baja del todo!</div>
                             
                           </div>
                         </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
+
                       </div>
                       <div
                         className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
