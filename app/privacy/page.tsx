@@ -763,15 +763,8 @@ export default function PalaceVIPLanding() {
                     <div className="mt-6 sm:mt-8 rounded-3xl sm:rounded-[2rem] border border-fuchsia-400/30 bg-gradient-to-br from-fuchsia-500/10 via-[#100b18] to-violet-500/10 p-5 sm:p-7 shadow-[0_0_45px_rgba(217,70,239,0.10)]">
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <div className="inline-flex items-center gap-2 rounded-full border border-fuchsia-300/25 bg-fuchsia-400/10 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-fuchsia-200">
-                            <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-300" />
-                            {promotionActive ? 'Oferta especial' : 'Precio vigente'}
-                          </div>
                           <p className="mt-3 text-sm sm:text-base font-semibold text-white">
-                            Acceso VIP permanente
-                          </p>
-                          <p className="mt-1 text-xs sm:text-sm text-zinc-400">
-                            Un solo pago · Sin renovación automática
+                            Acceso permanente
                           </p>
                         </div>
 
@@ -796,7 +789,7 @@ export default function PalaceVIPLanding() {
                         </div>
                         <div>
                           <div className="text-[11px] uppercase tracking-wider text-fuchsia-200">
-                            {promotionActive ? 'Hoy pagás' : 'Precio actual'}
+                            {promotionActive ? 'PRECIO PROMOCIONAL' : 'Precio actual'}
                           </div>
                           <div className="mt-1 flex items-end gap-2">
                             <span className="text-4xl sm:text-5xl font-black tracking-tight text-white">
@@ -809,18 +802,12 @@ export default function PalaceVIPLanding() {
 
                       {promotionActive ? (
                         <>
-                          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-emerald-300">
-                            <span aria-hidden="true">✓</span>
-                            Ahorrás ${formatPrice(REGULAR_PRICE - PROMO_PRICE)} con esta promoción
-                          </div>
 
                           <div className="mt-5 rounded-2xl border border-white/10 bg-black/35 p-4 sm:p-5">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div>
-                                <div className="text-sm font-bold text-white">La oferta termina en</div>
-                                <div className="mt-1 text-[11px] sm:text-xs text-zinc-500">Hasta el 4 de diciembre de 2026 · 21:59 (Argentina)</div>
+                                <div className="text-sm font-bold text-white">Hasta el 4 de diciembre de 2026 · 21:59 (Argentina)</div>
                               </div>
-                              <span className="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">Tiempo limitado</span>
                             </div>
                             <div className="mt-4 grid grid-cols-4 gap-2">
                               {[
@@ -843,11 +830,6 @@ export default function PalaceVIPLanding() {
                         </p>
                       )}
 
-                      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[11px] sm:text-xs text-zinc-400">
-                        <span className="inline-flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Transferencia bancaria</span>
-                        <span className="inline-flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Pago único</span>
-                        <span className="inline-flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Acceso permanente</span>
-                      </div>
 
                       {/* ALIAS */}
                       <button
