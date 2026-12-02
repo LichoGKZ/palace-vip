@@ -659,14 +659,6 @@ export default function PalaceVIPLanding() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.13),transparent_42%)] pointer-events-none" />
 
               <div className="relative z-10 p-5 sm:p-8">
-                <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-xl font-black text-white">
-                      P
-                    </div>
-                  </div>
-                  
-                </div>
 
                 <div className="mt-6">
                   <div className="flex flex-wrap items-end justify-between gap-2">
