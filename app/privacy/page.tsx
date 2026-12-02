@@ -404,42 +404,7 @@ export default function PalaceVIPLanding() {
         <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-16 sm:pb-24">
           <div className="grid lg:grid-cols-2 gap-10 sm:gap-16 items-center">
             <div>
-              <h1 className="text-3xl leading-tight md:text-6xl font-black tracking-tight">
-                El
-                <span className="bg-gradient-to-r from-fuchsia-400 via-pink-400 to-violet-400 bg-clip-text text-transparent">
-                  {' '}
-                  Servidor{' '}
-                </span>
-                con mas{' '}
-                <TextImage
-                  text="contenido"
-                  fontSize={32}
-                  color="#ffffff"
-                  className="h-[30px] md:h-[60px] w-auto"
-                />{' '}
-                de Argentina.
-              </h1>
-
-              <p className="mt-6 sm:mt-8 text-zinc-300 text-base sm:text-xl leading-relaxed max-w-xl">
-                Accedé a{' '}
-                <TextImage
-                  text="filtraciones"
-                  fontSize={20}
-                  color="#d4d4d8"
-                />{' '}
-                exclusivas,{' '}
-                <TextImage
-                  text="contenido"
-                  fontSize={20}
-                  color="#d4d4d8"
-                />{' '}
-                <TextImage
-                  text="premium"
-                  fontSize={20}
-                  color="#d4d4d8"
-                />
-                , actualizaciones diarias y una comunidad activa 24/7.
-              </p>
+              
               {/* COMPARATIVA */}
               <div className="mt-7 sm:mt-10 max-w-2xl">
 
