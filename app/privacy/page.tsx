@@ -6,6 +6,12 @@ import Image from 'next/image'
 import BigTextImage from '../components/BigTextImage'
 import lockIcon from '@/public/lock.png'
 
+// La campaña tiene una fecha de cierre fija (hora de Argentina).
+// Confirmá que $39.800 sea el precio de lista real antes de publicar el descuento.
+const REGULAR_PRICE = 39800
+const PROMO_PRICE = 19900
+const PROMOTION_END_AT = new Date('2026-12-04T21:59:00-03:00').getTime()
+
 const VIPText = () => (
   <TextImage
     text="VIP"
@@ -44,6 +50,22 @@ export default function PalaceVIPLanding() {
   // PAYMENT STATES
   const [transferReady, setTransferReady] = useState(false)
   const [aliasCopied, setAliasCopied] = useState(false)
+  const [promoNow, setPromoNow] = useState(() => Date.now())
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setPromoNow(Date.now()), 1000)
+    return () => window.clearInterval(interval)
+  }, [])
+
+  const promotionRemaining = Math.max(0, PROMOTION_END_AT - promoNow)
+  const promotionActive = promotionRemaining > 0
+  const currentPrice = promotionActive ? PROMO_PRICE : REGULAR_PRICE
+  const countdownDays = Math.floor(promotionRemaining / 86400000)
+  const countdownHours = Math.floor((promotionRemaining % 86400000) / 3600000)
+  const countdownMinutes = Math.floor((promotionRemaining % 3600000) / 60000)
+  const countdownSeconds = Math.floor((promotionRemaining % 60000) / 1000)
+  const formatPrice = (price: number) => price.toLocaleString('es-AR')
+  const twoDigits = (value: number) => String(value).padStart(2, '0')
 
   const sendLog = async (type: string, extra: any = {}) => {
     try {
@@ -131,7 +153,7 @@ export default function PalaceVIPLanding() {
 
     if (window.fbq) {
       window.fbq('track', 'AddPaymentInfo', {
-        value: 5500,
+        value: currentPrice,
         currency: 'ARS',
         content_name: 'PALACE ' + String.fromCharCode(86, 73, 80),
         content_type: 'product',
@@ -158,7 +180,7 @@ export default function PalaceVIPLanding() {
           'track',
           'Purchase',
           {
-            value: 5500,
+            value: currentPrice,
             currency: 'ARS',
             content_name: 'PALACE ' + String.fromCharCode(86, 73, 80),
             content_type: 'product',
@@ -185,11 +207,15 @@ export default function PalaceVIPLanding() {
     await sendLog('pago', {
       email: cleanEmail,
       titular: cleanTitular,
+      amount: currentPrice,
+      currency: 'ARS',
     })
 
     await sendLog('purchase', {
       email: cleanEmail,
       titular: cleanTitular,
+      amount: currentPrice,
+      currency: 'ARS',
       eventId,
     })
 
@@ -661,7 +687,7 @@ export default function PalaceVIPLanding() {
 
                           if (window.fbq) {
                             window.fbq('track', 'InitiateCheckout', {
-                              value: 5500,
+                              value: currentPrice,
                               currency: 'ARS',
                             })
                           }
@@ -733,18 +759,94 @@ export default function PalaceVIPLanding() {
                 {!approved ? (
                   <>
                     
-                    {/* PAYMENT */}
-                    <div className="mt-6 sm:mt-8 rounded-3xl sm:rounded-[2rem] border border-fuchsia-500/20 bg-fuchsia-500/5 p-5 sm:p-6">
-                      <div className="flex items-center justify-between gap-4 flex-wrap">
+                    {/* PAYMENT / PROMOTION */}
+                    <div className="mt-6 sm:mt-8 rounded-3xl sm:rounded-[2rem] border border-fuchsia-400/30 bg-gradient-to-br from-fuchsia-500/10 via-[#100b18] to-violet-500/10 p-5 sm:p-7 shadow-[0_0_45px_rgba(217,70,239,0.10)]">
+                      <div className="flex items-start justify-between gap-4">
                         <div>
-                          <div className="text-4xl sm:text-5xl font-black mt-2">
-                            $19.900
+                          <div className="inline-flex items-center gap-2 rounded-full border border-fuchsia-300/25 bg-fuchsia-400/10 px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] text-fuchsia-200">
+                            <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-300" />
+                            {promotionActive ? 'Oferta especial' : 'Precio vigente'}
                           </div>
+                          <p className="mt-3 text-sm sm:text-base font-semibold text-white">
+                            Acceso VIP permanente
+                          </p>
+                          <p className="mt-1 text-xs sm:text-sm text-zinc-400">
+                            Un solo pago · Sin renovación automática
+                          </p>
+                        </div>
 
-                          <div className="text-fuchsia-300 text-sm mt-1">
-                            Pago único • Acceso permanente
+                        {promotionActive && (
+                          <div className="shrink-0 rounded-xl bg-emerald-400 px-3 py-2 text-center text-emerald-950 shadow-lg shadow-emerald-500/10">
+                            <div className="text-xl sm:text-2xl font-black leading-none">50%</div>
+                            <div className="mt-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider">OFF</div>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="mt-6 flex flex-wrap items-end gap-x-5 gap-y-2">
+                        <div>
+                          {promotionActive && (
+                            <>
+                              <div className="text-[11px] uppercase tracking-wider text-zinc-500">Precio de lista</div>
+                              <div className="mt-1 text-lg sm:text-xl font-semibold text-zinc-500 line-through decoration-red-400/80 decoration-2">
+                                ${formatPrice(REGULAR_PRICE)}
+                              </div>
+                            </>
+                          )}
+                        </div>
+                        <div>
+                          <div className="text-[11px] uppercase tracking-wider text-fuchsia-200">
+                            {promotionActive ? 'Hoy pagás' : 'Precio actual'}
+                          </div>
+                          <div className="mt-1 flex items-end gap-2">
+                            <span className="text-4xl sm:text-5xl font-black tracking-tight text-white">
+                              ${formatPrice(currentPrice)}
+                            </span>
+                            <span className="pb-1 text-xs font-semibold text-zinc-400">ARS</span>
                           </div>
                         </div>
+                      </div>
+
+                      {promotionActive ? (
+                        <>
+                          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-emerald-300">
+                            <span aria-hidden="true">✓</span>
+                            Ahorrás ${formatPrice(REGULAR_PRICE - PROMO_PRICE)} con esta promoción
+                          </div>
+
+                          <div className="mt-5 rounded-2xl border border-white/10 bg-black/35 p-4 sm:p-5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div>
+                                <div className="text-sm font-bold text-white">La oferta termina en</div>
+                                <div className="mt-1 text-[11px] sm:text-xs text-zinc-500">Hasta el 4 de diciembre de 2026 · 21:59 (Argentina)</div>
+                              </div>
+                              <span className="text-[10px] font-bold uppercase tracking-widest text-fuchsia-300">Tiempo limitado</span>
+                            </div>
+                            <div className="mt-4 grid grid-cols-4 gap-2">
+                              {[
+                                { value: twoDigits(countdownDays), label: 'Días' },
+                                { value: twoDigits(countdownHours), label: 'Horas' },
+                                { value: twoDigits(countdownMinutes), label: 'Minutos' },
+                                { value: twoDigits(countdownSeconds), label: 'Segundos' },
+                              ].map((unit) => (
+                                <div key={unit.label} className="rounded-xl border border-fuchsia-300/15 bg-white/[0.04] px-2 py-3 text-center">
+                                  <div className="text-2xl sm:text-3xl font-black tabular-nums text-white">{unit.value}</div>
+                                  <div className="mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-zinc-500">{unit.label}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <p className="mt-4 rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-zinc-400">
+                          La promoción terminó. Se muestra el precio de lista vigente.
+                        </p>
+                      )}
+
+                      <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[11px] sm:text-xs text-zinc-400">
+                        <span className="inline-flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Transferencia bancaria</span>
+                        <span className="inline-flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Pago único</span>
+                        <span className="inline-flex items-center gap-1.5"><span className="text-emerald-400">✓</span> Acceso permanente</span>
                       </div>
 
                       {/* ALIAS */}
@@ -759,8 +861,11 @@ export default function PalaceVIPLanding() {
                               Alias de transferencia
                             </div>
                       
-                            <div className="mt-2 text-2xl font-black tracking-wide">
+                            <div className="mt-2 text-xl sm:text-2xl font-black tracking-wide break-all">
                               licho380.santander
+                            </div>
+                            <div className="mt-2 text-xs text-fuchsia-300">
+                              {aliasCopied ? 'Alias copiado al portapapeles' : 'Tocá para copiar el alias'}
                             </div>
                           </div>
                       
