@@ -664,22 +664,8 @@ export default function PalaceVIPLanding() {
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-xl font-black text-white">
                       P
                     </div>
-                    <div>
-                      <div className="text-lg font-black tracking-tight">Explorá el catálogo</div>
-                      <div className="text-xs text-zinc-500">Vista ilustrativa</div>
-                    </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowCreatorList(false)
-                      setPreviewOpen(true)
-                    }}
-                    aria-label="Volver a la vista previa"
-                    className="rounded-full border border-white/10 px-3 py-2 text-sm text-zinc-400 transition hover:bg-white/5 hover:text-white"
-                  >
-                    Volver
-                  </button>
+                  
                 </div>
 
                 <div className="mt-6">
@@ -688,12 +674,6 @@ export default function PalaceVIPLanding() {
                       <h2 className="text-2xl font-black leading-tight sm:text-3xl">
                         ¿Cuánto costaría acceder por separado?
                       </h2>
-                      <p className="mt-2 text-sm text-zinc-400">
-                        12 alias ficticios de ejemplo, sin fotos ni perfiles reales.
-                      </p>
-                    </div>
-                    <div className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1.5 text-xs font-bold text-sky-200">
-                      12 ejemplos
                     </div>
                   </div>
 
@@ -926,7 +906,7 @@ export default function PalaceVIPLanding() {
                     }}
                     className="group mt-6 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-violet-600 px-6 py-4 text-base font-black text-white shadow-[0_0_45px_rgba(217,70,239,0.25)] transition duration-300 hover:scale-[1.01] sm:py-5 sm:text-lg"
                   >
-                    Accede a estos y +72 artistas
+                    Accede a +72 artistas
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </button>
                 </div>
