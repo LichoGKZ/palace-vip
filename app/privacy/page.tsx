@@ -745,9 +745,6 @@ export default function PalaceVIPLanding() {
                         Tu correo electrónico
                       </label>
 
-                      <p className="text-xs text-zinc-500 mb-4">
-                        Ingresá el email con el que querés identificar tu compra.
-                      </p>
 
                       <input
                         id="buyer-email"
@@ -774,12 +771,9 @@ export default function PalaceVIPLanding() {
                     {/* TITULAR */}
                     <div className="mt-6 sm:mt-8 rounded-3xl sm:rounded-[2rem] border border-white/10 bg-white/[0.025] p-5 sm:p-6">
                       <label className="text-sm text-zinc-400 block mb-2">
-                        Nombre del titular de la cuenta
+                        ¿A nombre de quién has transferido?
                       </label>
                     
-                      <p className="text-xs text-zinc-500 mb-4">
-                        ¿A nombre de quién has transferido?
-                      </p>
                     
                       <input
                         type="text"
