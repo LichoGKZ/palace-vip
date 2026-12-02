@@ -761,21 +761,6 @@ export default function PalaceVIPLanding() {
                     
                     {/* PAYMENT / PROMOTION */}
                     <div className="mt-6 sm:mt-8 rounded-3xl sm:rounded-[2rem] border border-fuchsia-400/30 bg-gradient-to-br from-fuchsia-500/10 via-[#100b18] to-violet-500/10 p-5 sm:p-7 shadow-[0_0_45px_rgba(217,70,239,0.10)]">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <p className="mt-3 text-sm sm:text-base font-semibold text-white">
-                            Acceso permanente
-                          </p>
-                        </div>
-
-                        {promotionActive && (
-                          <div className="shrink-0 rounded-xl bg-emerald-400 px-3 py-2 text-center text-emerald-950 shadow-lg shadow-emerald-500/10">
-                            <div className="text-xl sm:text-2xl font-black leading-none">50%</div>
-                            <div className="mt-1 text-[9px] sm:text-[10px] font-black uppercase tracking-wider">OFF</div>
-                          </div>
-                        )}
-                      </div>
-
                       <div className="mt-6 flex flex-wrap items-end gap-x-5 gap-y-2">
                         <div>
                           {promotionActive && (
