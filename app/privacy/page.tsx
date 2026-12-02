@@ -1080,7 +1080,7 @@ export default function PalaceVIPLanding() {
 
                       <div className="mt-4">
                         <a
-                          href="https://discord.gg/UeNTdRunZ"
+                          href="https://discord.gg/DDYyy6jfTU"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-green-400 to-emerald-500 px-8 py-5 text-lg md:text-xl font-black text-black shadow-[0_0_35px_rgba(34,197,94,0.25)] hover:scale-[1.02] transition-all"
