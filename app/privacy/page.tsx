@@ -594,7 +594,7 @@ export default function PalaceVIPLanding() {
                       </h2>
 
                       <p className="mt-4 sm:mt-6 text-sm sm:text-xl text-zinc-300 max-w-2xl leading-relaxed px-2">
-                        Mas de 200 artistas argentinas, mas de 17mil archivos.
+                        Mas de 73 artistas argentinas, mas de 17mil archivos.
                         Todo en un solo lugar.
                       </p>
 
@@ -906,7 +906,7 @@ export default function PalaceVIPLanding() {
                     }}
                     className="group mt-6 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-violet-600 px-6 py-4 text-base font-black text-white shadow-[0_0_45px_rgba(217,70,239,0.25)] transition duration-300 hover:scale-[1.01] sm:py-5 sm:text-lg"
                   >
-                    Accede a +72 artistas
+                    Accede a estos y +72 artistas
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </button>
                 </div>
