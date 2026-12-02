@@ -731,7 +731,7 @@ export default function PalaceVIPLanding() {
                       <div className="flex items-center justify-between gap-4 flex-wrap">
                         <div>
                           <div className="text-4xl sm:text-5xl font-black mt-2">
-                            $4.800
+                            $19.900
                           </div>
 
                           <div className="text-fuchsia-300 text-sm mt-1">
