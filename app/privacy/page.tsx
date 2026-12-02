@@ -33,6 +33,7 @@ export default function PalaceVIPLanding() {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [approved, setApproved] = useState(false)
+  const [email, setEmail] = useState('')
   const [titular, setTitular] = useState('')
   const [previewOpen, setPreviewOpen] = useState(false)
   const [selectedChannel, setSelectedChannel] = useState('')
@@ -118,10 +119,11 @@ export default function PalaceVIPLanding() {
   }
 
   const handleAccess = async () => {
-    // VALIDACIÓN DEL EMAIL
+    // Validar email y titular antes de registrar el pago.
+    const cleanEmail = email.trim().toLowerCase()
     const cleanTitular = titular.trim()
-    
-    if (!cleanTitular || cleanTitular.split(/\s+/).length < 2) {
+
+    if (!isEmailValid || !cleanTitular || cleanTitular.split(/\s+/).length < 2) {
       return
     }
 
@@ -180,11 +182,13 @@ export default function PalaceVIPLanding() {
       }
     }
 
-    sendLog('pago', {
+    await sendLog('pago', {
+      email: cleanEmail,
       titular: cleanTitular,
     })
-    
-    sendLog('purchase', {
+
+    await sendLog('purchase', {
+      email: cleanEmail,
       titular: cleanTitular,
       eventId,
     })
@@ -351,6 +355,9 @@ export default function PalaceVIPLanding() {
     '# anto-cabrera',
     '# luli-bustos',
   ]
+
+  const isEmailValid =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
 
   const isTitularValid =
     titular.trim().split(/\s+/).length >= 2
@@ -776,6 +783,38 @@ export default function PalaceVIPLanding() {
                         </div>
                       </button>
                     </div>
+                    {/* EMAIL DEL COMPRADOR */}
+                    <div className="mt-6 sm:mt-8 rounded-3xl sm:rounded-[2rem] border border-white/10 bg-white/[0.025] p-5 sm:p-6">
+                      <label htmlFor="buyer-email" className="text-sm text-zinc-400 block mb-2">
+                        Tu correo electrónico
+                      </label>
+
+                      <p className="text-xs text-zinc-500 mb-4">
+                        Ingresá el email con el que querés identificar tu compra.
+                      </p>
+
+                      <input
+                        id="buyer-email"
+                        type="email"
+                        autoComplete="email"
+                        inputMode="email"
+                        placeholder="tu@email.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className={`w-full rounded-2xl border bg-white/[0.04] px-5 py-4 outline-none transition-all ${
+                          email.length > 0 && !isEmailValid
+                            ? 'border-red-500/50 focus:border-red-500/70'
+                            : 'border-white/10 focus:border-fuchsia-500/40'
+                        }`}
+                      />
+
+                      {email.length > 0 && !isEmailValid && (
+                        <p className="mt-2 text-sm text-red-400">
+                          Ingresá un correo electrónico válido.
+                        </p>
+                      )}
+                    </div>
+
                     {/* TITULAR */}
                     <div className="mt-6 sm:mt-8 rounded-3xl sm:rounded-[2rem] border border-white/10 bg-white/[0.025] p-5 sm:p-6">
                       <label className="text-sm text-zinc-400 block mb-2">
@@ -855,7 +894,7 @@ export default function PalaceVIPLanding() {
                       ) : (
                         <button
                           onClick={handleAccess}
-                          disabled={loading || !isTitularValid}
+                          disabled={loading || !isEmailValid || !isTitularValid}
                           className="group relative overflow-hidden w-full rounded-[2rem] bg-gradient-to-r from-fuchsia-500 to-violet-600 px-6 py-4 text-base md:px-10 md:py-6 md:text-xl font-black shadow-[0_0_60px_rgba(217,70,239,0.35)] hover:scale-[1.01] transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
                         >
                           <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
