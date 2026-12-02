@@ -652,7 +652,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            A
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Albere</div>
@@ -669,7 +669,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            M
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Milica</div>
@@ -686,7 +686,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            M
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Mika Rios</div>
@@ -703,7 +703,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            A
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Anto Pane</div>
@@ -720,7 +720,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            Y
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Yus Lopez</div>
@@ -737,7 +737,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            S
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Silvia Garcilazo</div>
@@ -754,7 +754,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            S
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Sofi Maure</div>
@@ -771,7 +771,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            A
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">ArieGameplays</div>
@@ -788,7 +788,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            C
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Coty Romero</div>
@@ -805,7 +805,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            P
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Pri Mora</div>
@@ -822,7 +822,7 @@ export default function PalaceVIPLanding() {
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            L
+                            S
                           </div>
                           <div className="min-w-0">
                             <div className="truncate text-sm font-bold text-white">Seleneitor</div>
