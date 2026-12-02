@@ -71,7 +71,10 @@ export async function POST(req: NextRequest) {
 
         {
           name: '📧 Email',
-          value: email || 'no-email',
+          value:
+            typeof email === 'string' && email.trim()
+              ? email.trim().toLowerCase().slice(0, 254)
+              : 'no-email',
           inline: true,
         },
 
