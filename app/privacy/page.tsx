@@ -439,7 +439,7 @@ export default function PalaceVIPLanding() {
                   <div className="relative rounded-2xl md:rounded-[1.5rem] border border-fuchsia-500/40 bg-gradient-to-b from-fuchsia-500/10 to-violet-600/5 p-4 md:p-5 text-center shadow-[0_0_35px_rgba(217,70,239,0.12)]">
               
                     <div className="text-xs md:text-sm font-black text-white uppercase tracking-wider">
-                      Nuestro Discord
+                      NOSOTROS
                     </div>
               
                     <div className="mt-4 mx-auto w-10 h-10 md:w-12 md:h-12 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 flex items-center justify-center shadow-[0_0_25px_rgba(217,70,239,0.3)]">
