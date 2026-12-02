@@ -560,20 +560,6 @@ export default function PalaceVIPLanding() {
                 </button>
               </div>
             </div>
-
-            <div className="relative hidden lg:block">
-              <div className="absolute -bottom-8 -left-8">
-                <div className="rounded-[2rem] border border-white/10 bg-black/60 backdrop-blur-2xl px-6 py-5 shadow-2xl">
-                  <div className="text-sm text-zinc-500">
-                    Último acceso desbloqueado
-                  </div>
-
-                  <div className="mt-2 font-bold text-lg">
-                    hace 48 segundos
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
