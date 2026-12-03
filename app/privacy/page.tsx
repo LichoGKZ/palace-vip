@@ -8,8 +8,8 @@ import lockIcon from '@/public/lock.png'
 
 // La campaña tiene una fecha de cierre fija (hora de Argentina).
 // Confirmá que $39.800 sea el precio de lista real antes de publicar el descuento.
-const REGULAR_PRICE = 39800
-const PROMO_PRICE = 19900
+const REGULAR_PRICE = 19.900
+const PROMO_PRICE = 9.900
 const PROMOTION_END_AT = new Date('2026-12-04T21:59:00-03:00').getTime()
 
 const VIPText = () => (
