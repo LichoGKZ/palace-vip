@@ -422,6 +422,7 @@ export default function PalaceVIPLanding() {
       {[
         'Organizado por creadora',
         'Actualizaciones diarias',
+        '+80 Creadoras / + 200GB',
       ].map((item) => (
         <div
           key={item}
@@ -463,7 +464,7 @@ export default function PalaceVIPLanding() {
         className="group relative overflow-hidden rounded-2xl sm:rounded-[2rem] bg-gradient-to-r from-fuchsia-500 to-violet-600 px-10 py-5 sm:px-14 sm:py-6 text-lg sm:text-2xl font-black shadow-[0_0_60px_rgba(217,70,239,0.35)] hover:scale-[1.03] transition-all duration-300"
       >
         <span className="relative z-10 flex items-center justify-center gap-3">
-          Explorar catálogo
+          Ver contenido
           <span className="transition-transform group-hover:translate-x-1">
             →
           </span>
