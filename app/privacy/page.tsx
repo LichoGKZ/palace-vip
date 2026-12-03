@@ -408,9 +408,9 @@ export default function PalaceVIPLanding() {
 
     {/* TITULAR */}
     <h1 className="mt-7 text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
-      Todas las plataformas,
+      Todo el contenido,
       <br />
-      todas las creadoras,
+      Todas las creadoras,
       <br />
       <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-pink-300 to-violet-400">
         todo en un solo lugar.
