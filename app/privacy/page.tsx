@@ -405,13 +405,6 @@ export default function PalaceVIPLanding() {
 <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-20 sm:pb-28">
   <div className="max-w-5xl mx-auto text-center">
 
-    {/* ETIQUETA */}
-    <div className="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-4 py-2">
-      <span className="h-2 w-2 rounded-full bg-fuchsia-400 animate-pulse" />
-      <span className="text-xs sm:text-sm font-bold tracking-wider text-fuchsia-200 uppercase">
-        PALACE VIP
-      </span>
-    </div>
 
     {/* TITULAR */}
     <h1 className="mt-7 text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
@@ -424,19 +417,11 @@ export default function PalaceVIPLanding() {
       </span>
     </h1>
 
-    {/* DESCRIPCIÓN */}
-    <p className="mt-7 mx-auto max-w-2xl text-base sm:text-xl text-zinc-400 leading-relaxed">
-      Explorá un catálogo organizado en un solo espacio.
-      Encontrá contenido de creadoras adultas, con material
-      publicado y distribuido con autorización.
-    </p>
-
     {/* BENEFICIOS */}
     <div className="mt-8 flex flex-wrap justify-center gap-3">
       {[
-        'Catálogo organizado',
-        'Acceso desde Discord',
-        'Actualizaciones',
+        'Organizado por creadora',
+        'Actualizaciones diarias',
       ].map((item) => (
         <div
           key={item}
@@ -489,33 +474,6 @@ export default function PalaceVIPLanding() {
         Mirá una vista previa antes de ingresar
       </span>
     </div>
-
-    {/* PANEL VISUAL */}
-    <div className="mt-14 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left">
-
-      {[
-        { icon: '▦', title: 'Un solo catálogo', desc: 'Todo organizado por categorías' },
-        { icon: '✦', title: 'Contenido premium', desc: 'Material autorizado' },
-        { icon: '◈', title: 'Acceso privado', desc: 'Comunidad mediante Discord' },
-        { icon: '↻', title: 'Actualizaciones', desc: 'Novedades en el catálogo' },
-      ].map((item) => (
-        <div
-          key={item.title}
-          className="rounded-2xl sm:rounded-3xl border border-white/10 bg-white/[0.035] p-4 sm:p-6 backdrop-blur-xl"
-        >
-          <div className="text-2xl sm:text-3xl text-fuchsia-400">
-            {item.icon}
-          </div>
-          <h3 className="mt-4 text-sm sm:text-base font-black text-white">
-            {item.title}
-          </h3>
-          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-500">
-            {item.desc}
-          </p>
-        </div>
-      ))}
-    </div>
-
   </div>
 </section>
 
