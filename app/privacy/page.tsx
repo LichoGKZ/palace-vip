@@ -400,134 +400,125 @@ export default function PalaceVIPLanding() {
           <div className="absolute bottom-[-30%] right-[-10%] w-[800px] h-[800px] bg-violet-700/20 blur-[200px] rounded-full" />
         </div>
 
-        {/* HERO */}
-        <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-16 sm:pb-24">
-          <div className="grid lg:grid-cols-2 gap-10 sm:gap-16 items-center">
-            <div>
-              
-              {/* COMPARATIVA */}
-              <div className="mt-7 sm:mt-10 max-w-2xl">
+        
+{/* HERO */}
+<section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-20 sm:pb-28">
+  <div className="max-w-5xl mx-auto text-center">
 
-              
-                <div className="grid grid-cols-3 gap-2 md:gap-4 items-stretch">
-              
-                  {/* CLASH ROYALE */}
-                  <div className="relative rounded-2xl md:rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-4 md:p-5 text-center opacity-60">
-                    <div className="text-xs md:text-sm font-black text-zinc-500 uppercase tracking-wider">
-                      OnlyFans
-                    </div>
-              
-                    <div className="mt-4 mx-auto w-10 h-10 md:w-12 md:h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                      <span className="text-red-500 text-2xl md:text-3xl font-black">
-                        ×
-                      </span>
-                    </div>
-                    <p className="mt-3 text-[10px] md:text-xs text-fuchsia-200 font-bold">
-                      Falta todo lo de Erome
-                    </p>
-                  </div>
+    {/* ETIQUETA */}
+    <div className="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-4 py-2">
+      <span className="h-2 w-2 rounded-full bg-fuchsia-400 animate-pulse" />
+      <span className="text-xs sm:text-sm font-bold tracking-wider text-fuchsia-200 uppercase">
+        PALACE VIP
+      </span>
+    </div>
 
-                  {/* PALACE */}
-                  <div className="relative rounded-2xl md:rounded-[1.5rem] border border-fuchsia-500/40 bg-gradient-to-b from-fuchsia-500/10 to-violet-600/5 p-4 md:p-5 text-center shadow-[0_0_35px_rgba(217,70,239,0.12)]">
-              
-                    <div className="text-xs md:text-sm font-black text-white uppercase tracking-wider">
-                      NOSOTROS
-                    </div>
-              
-                    <div className="mt-4 mx-auto w-10 h-10 md:w-12 md:h-12 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 flex items-center justify-center shadow-[0_0_25px_rgba(217,70,239,0.3)]">
-                      <span className="text-fuchsia-300 text-2xl md:text-3xl font-black">
-                        ✓
-                      </span>
-                    </div>
-              
-                    <p className="mt-3 text-[10px] md:text-xs text-fuchsia-200 font-bold">
-                      Todo en un lugar
-                    </p>
-                  </div>
-                  
-                  {/* GTA */}
-                  <div className="relative rounded-2xl md:rounded-[1.5rem] border border-white/10 bg-white/[0.025] p-4 md:p-5 text-center opacity-60">
-                    <div className="text-xs md:text-sm font-black text-zinc-500 uppercase tracking-wider">
-                      Erome
-                    </div>
-              
-                    <div className="mt-4 mx-auto w-10 h-10 md:w-12 md:h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                      <span className="text-red-500 text-2xl md:text-3xl font-black">
-                        ×
-                      </span>
-                    </div>
-                    <p className="mt-3 text-[10px] md:text-xs text-fuchsia-200 font-bold">
-                      Falta todo lo de OnlyFans
-                    </p>
-                  </div>
-              
-                </div>
-              
-                {/* FLECHA HACIA EL CTA */}
-                <div className="mt-6 flex flex-col items-center text-center">
-                  <span className="text-xs text-zinc-500 font-medium">
-                    Mirá lo que tenemos para vos
-                  </span>
-              
-                  <div className="mt-2 animate-bounce">
-                    <svg
-                      width="22"
-                      height="22"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-fuchsia-400"
-                    >
-                      <path d="M12 5v14" />
-                      <path d="m19 12-7 7-7-7" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
-                <button
-                  onClick={() => {
-                    sendLog('preview')
+    {/* TITULAR */}
+    <h1 className="mt-7 text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.05]">
+      Todas las plataformas,
+      <br />
+      todas las creadoras,
+      <br />
+      <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-pink-300 to-violet-400">
+        todo en un solo lugar.
+      </span>
+    </h1>
 
-                    setPreviewOpen(true)
+    {/* DESCRIPCIÓN */}
+    <p className="mt-7 mx-auto max-w-2xl text-base sm:text-xl text-zinc-400 leading-relaxed">
+      Explorá un catálogo organizado en un solo espacio.
+      Encontrá contenido de creadoras adultas, con material
+      publicado y distribuido con autorización.
+    </p>
 
-                    if (window.fbq) {
-                      window.fbq('track', 'ViewContent', {
-                        content_name:
-                          'PALACE ' + String.fromCharCode(86, 73, 80),
-                        content_type: 'product',
-                        content_ids: ['palace-vip'],
-                      })
-                    }
+    {/* BENEFICIOS */}
+    <div className="mt-8 flex flex-wrap justify-center gap-3">
+      {[
+        'Catálogo organizado',
+        'Acceso desde Discord',
+        'Actualizaciones',
+      ].map((item) => (
+        <div
+          key={item}
+          className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-300"
+        >
+          <span className="text-fuchsia-400">✓</span>
+          {item}
+        </div>
+      ))}
+    </div>
 
-                    setPreviewLocked(false)
+    {/* CTA */}
+    <div className="mt-10 flex flex-col items-center gap-4">
+      <button
+        onClick={() => {
+          sendLog('preview')
+          setPreviewOpen(true)
 
-                    sendLog('preview_open')
+          if (window.fbq) {
+            window.fbq('track', 'ViewContent', {
+              content_name: 'PALACE VIP',
+              content_type: 'product',
+              content_ids: ['palace-vip'],
+            })
+          }
 
-                    const timer = setTimeout(() => {
-                      setPreviewLocked(true)
-                    }, 4000)
+          setPreviewLocked(false)
 
-                    setPreviewTimer(timer)
-                  }}
-                  className="group relative overflow-hidden rounded-2xl sm:rounded-[2rem] bg-gradient-to-r from-fuchsia-500 to-violet-600 px-6 py-4 sm:px-10 sm:py-6 text-base sm:text-xl font-black shadow-[0_0_60px_rgba(217,70,239,0.35)] hover:scale-[1.02] transition-all duration-300"
-                >
-                  <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+          sendLog('preview_open')
 
-                  <span className="relative z-10 flex items-center justify-center gap-3">
-                    Ver contenido
-                    <span className="group-hover:translate-x-1 transition-transform">
-                      →
-                    </span>
-                  </span>
-                </button>
-              </div>
-            </div>
+          if (previewTimer) clearTimeout(previewTimer)
+
+          const timer = setTimeout(() => {
+            setPreviewLocked(true)
+          }, 4000)
+
+          setPreviewTimer(timer)
+        }}
+        className="group relative overflow-hidden rounded-2xl sm:rounded-[2rem] bg-gradient-to-r from-fuchsia-500 to-violet-600 px-10 py-5 sm:px-14 sm:py-6 text-lg sm:text-2xl font-black shadow-[0_0_60px_rgba(217,70,239,0.35)] hover:scale-[1.03] transition-all duration-300"
+      >
+        <span className="relative z-10 flex items-center justify-center gap-3">
+          Explorar catálogo
+          <span className="transition-transform group-hover:translate-x-1">
+            →
+          </span>
+        </span>
+      </button>
+
+      <span className="text-xs sm:text-sm text-zinc-500">
+        Mirá una vista previa antes de ingresar
+      </span>
+    </div>
+
+    {/* PANEL VISUAL */}
+    <div className="mt-14 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left">
+
+      {[
+        { icon: '▦', title: 'Un solo catálogo', desc: 'Todo organizado por categorías' },
+        { icon: '✦', title: 'Contenido premium', desc: 'Material autorizado' },
+        { icon: '◈', title: 'Acceso privado', desc: 'Comunidad mediante Discord' },
+        { icon: '↻', title: 'Actualizaciones', desc: 'Novedades en el catálogo' },
+      ].map((item) => (
+        <div
+          key={item.title}
+          className="rounded-2xl sm:rounded-3xl border border-white/10 bg-white/[0.035] p-4 sm:p-6 backdrop-blur-xl"
+        >
+          <div className="text-2xl sm:text-3xl text-fuchsia-400">
+            {item.icon}
           </div>
-        </section>
+          <h3 className="mt-4 text-sm sm:text-base font-black text-white">
+            {item.title}
+          </h3>
+          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-zinc-500">
+            {item.desc}
+          </p>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
 
         {/* TICKER ANIMATION */}
         <style>{`
