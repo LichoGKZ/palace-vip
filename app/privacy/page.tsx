@@ -29,6 +29,30 @@ const ContenidoText = () => (
   <TextImage text="contenido" fontSize={20} color="#d4d4d8" />
 )
 
+const OnlyFansLogo = ({ compact = false }: { compact?: boolean }) => (
+  <span className="inline-flex items-center gap-1.5 text-[#00AFF0]">
+    <svg
+      viewBox="0 0 48 32"
+      className={compact ? 'h-4 w-6 shrink-0' : 'h-6 w-9 shrink-0'}
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 16c0-6.7 4.8-12 11-12s11 5.3 11 12-4.8 12-11 12S3 22.7 3 16Z"
+        stroke="currentColor"
+        strokeWidth="4"
+      />
+      <path
+        d="M26 4h19M26 4v24M26 15h15"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+    </svg>
+    {!compact && <span className="text-base font-black tracking-tight">OnlyFans</span>}
+  </span>
+)
+
 declare global {
   interface Window {
     fbq: any
@@ -576,217 +600,78 @@ export default function PalaceVIPLanding() {
               <div className="relative z-10 p-5 sm:p-8">
 
                 <div className="mt-6">
+                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <OnlyFansLogo />
+                    <span className="rounded-full border border-[#00AFF0]/25 bg-[#00AFF0]/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#7ddcff]">
+                      Catálogo de creadoras
+                    </span>
+                  </div>
+
                   <div className="flex flex-wrap items-end justify-between gap-2">
                     <div>
                       <h2 className="text-2xl font-black leading-tight sm:text-3xl">
                         ¿Te imaginas pagar uno por uno 💀?
                       </h2>
+                      <p className="mt-1 text-xs font-medium text-zinc-500">
+                        Cada perfil por separado
+                      </p>
                     </div>
                   </div>
 
                   <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
+                    <div className="group flex min-h-[66px] items-center gap-3 rounded-2xl border border-[#00AFF0]/30 bg-gradient-to-br from-[#09202b] to-[#101319] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all duration-200 hover:border-[#00AFF0]/60 hover:shadow-[0_0_24px_rgba(0,175,240,0.10)]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#00AFF0]/30 bg-[#00AFF0]/10">
+                        <OnlyFansLogo compact />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-black text-white">¡Baja del todo!</div>
+                        <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6ccff4]">
+                          Compará el valor individual
+                        </div>
+                      </div>
+                    </div>
 
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">¡Baja del todo!</div>
-                            
-                          </div>
-                        </div>
-
-                      </div>
+                    {[
+                      { initial: 'A', name: 'Albere' },
+                      { initial: 'M', name: 'Milica' },
+                      { initial: 'M', name: 'Mika Rios' },
+                      { initial: 'A', name: 'Anto Pane' },
+                      { initial: 'Y', name: 'Yus Lopez' },
+                      { initial: 'S', name: 'Silvia Garcilazo' },
+                      { initial: 'S', name: 'Sofi Maure' },
+                      { initial: 'A', name: 'ArieGameplays' },
+                      { initial: 'C', name: 'Coty Romero' },
+                      { initial: 'P', name: 'Pri Mora' },
+                      { initial: 'S', name: 'Seleneitor' },
+                    ].map((creator) => (
                       <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
+                        key={creator.name}
+                        className="group flex min-h-[66px] items-center justify-between gap-3 rounded-2xl border border-[#00AFF0]/20 bg-gradient-to-br from-[#101c24] via-[#11151b] to-[#111114] px-3.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00AFF0]/55 hover:shadow-[0_0_24px_rgba(0,175,240,0.10)]"
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            A
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#00AFF0]/40 bg-gradient-to-br from-[#00AFF0]/25 to-[#0077ad]/10 text-sm font-black text-[#a8eaff] shadow-[0_0_16px_rgba(0,175,240,0.12)]">
+                            {creator.initial}
                           </div>
                           <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Albere</div>
-                            
+                            <div className="truncate text-sm font-bold text-white">
+                              {creator.name}
+                            </div>
+                            <div className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.16em] text-[#55c9f3]/75">
+                              Perfil individual
+                            </div>
                           </div>
                         </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
+                        <div className="flex shrink-0 flex-col items-end gap-1">
+                          <OnlyFansLogo compact />
+                          <div className="text-sm font-black tabular-nums text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.22)]">
+                            USD 20
+                          </div>
                         </div>
                       </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            M
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Milica</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            M
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Mika Rios</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            A
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Anto Pane</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            Y
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Yus Lopez</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            S
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Silvia Garcilazo</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            S
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Sofi Maure</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            A
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">ArieGameplays</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            C
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Coty Romero</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            P
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Pri Mora</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
-                      <div
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky-300/20 bg-sky-400/10 text-sm font-black text-sky-200">
-                            S
-                          </div>
-                          <div className="min-w-0">
-                            <div className="truncate text-sm font-bold text-white">Seleneitor</div>
-                            
-                          </div>
-                        </div>
-                        <div className="shrink-0 text-right">
-                          <div className="text-sm font-black text-white">USD 20</div>
-                          
-                        </div>
-                      </div>
+                    ))}
                   </div>
 
-                  <div className="mt-6 rounded-2xl border border-sky-400/20 bg-sky-400/[0.07] p-4 sm:p-5">
+                  <div className="mt-6 rounded-2xl border border-[#00AFF0]/25 bg-[#00AFF0]/[0.07] p-4 sm:p-5">
                     <p className="text-center text-sm text-zinc-300 sm:text-base">
                       Eso sería mucha plata...
                     </p>
@@ -806,7 +691,7 @@ export default function PalaceVIPLanding() {
 
                       setOpen(true)
                     }}
-                    className="group mt-6 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-violet-600 px-6 py-4 text-base font-black text-white shadow-[0_0_45px_rgba(217,70,239,0.25)] transition duration-300 hover:scale-[1.01] sm:py-5 sm:text-lg"
+                    className="group mt-6 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#00AFF0] to-[#087fc1] px-6 py-4 text-base font-black text-white shadow-[0_0_45px_rgba(0,175,240,0.24)] transition duration-300 hover:scale-[1.01] sm:py-5 sm:text-lg"
                   >
                     Accede a estos y +72 artistas
                     <span className="transition-transform group-hover:translate-x-1">→</span>
